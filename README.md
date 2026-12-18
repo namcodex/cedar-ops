@@ -1,51 +1,66 @@
 # Cedar Ops
 
-**A private-first property operations platform.**
+**A practical property operations workspace.**
 
-Cedar Ops is a working project for organizing locations, buildings, floors, flats, rooms, resident records, rent collection, maintenance and operating expenses in one place.
+Cedar Ops is an early-stage project preview for managing locations, buildings, floors, flats, rooms, residents, rent collections, maintenance and operating costs.
 
-> **Project status:** Early development / public preview  
-> **Important:** This repository is public. It contains no real customer, tenant, identity, payment or property records. All figures and property examples shown in the preview are fictional.
+> **Public preview:** This repository and its demo website are public. All people, properties, amounts and activity shown are fictional sample data. The preview does not store records or connect to a live business database.
 
-## Project goals
+## Interactive preview
 
-- Flexible property structure: location → building → floor → flat → room.
-- Multiple flats on the same floor and multiple rooms in each flat.
-- Tenant onboarding, room assignment and move-out notice tracking.
-- Rent schedules, payment records and overdue balances.
-- Maintenance, inventory, utility bills and expenses.
-- Separate property reports and consolidated financial summaries.
-- English and Arabic interface support, including RTL layout.
-- Optional workflow automation through self-hosted n8n.
-- Owner-only administration and private document handling.
+The static preview includes working front-end demonstration actions:
 
-## Current preview
+- Navigate between dashboard, properties, tenants, payments, maintenance, reports and settings.
+- Search sample records.
+- View property and room photography.
+- Add fictional properties and tenants.
+- Record sample rent payments and expenses.
+- Add maintenance requests.
+- See dashboard totals and charts update during the browser session.
+- Download CSV reports.
+- Print a report or save it as PDF using the browser print dialog.
 
-The public GitHub Pages site is a static product preview. It uses fictional sample data and is not connected to a database, authentication service, WhatsApp or payment provider.
+Changes exist only in browser memory and reset when the page is reloaded. No actual payment, WhatsApp message, tenant record or document is created.
 
-## Planned architecture
+## Property model
 
-- Next.js + TypeScript for the application.
-- PostgreSQL for persistent business records.
-- Prisma for schema management and migrations.
-- Secure authentication with two-factor authentication.
+The planned data model supports:
+
+`Company → Location → Building → Floor → Flat → Room → Tenant`
+
+One floor can contain several flats, and each flat has its own rooms and operational records.
+
+## Planned application architecture
+
+- Next.js + TypeScript.
+- PostgreSQL.
+- Prisma schema and migrations.
+- Owner-only authentication with multi-factor authentication.
 - Docker Compose for local and self-hosted deployment.
-- n8n for scheduled notifications and integrations.
-- Private file storage for documents.
-- Caddy / a protected tunnel for controlled remote access.
+- n8n for scheduled reminders and approved integrations.
+- Private document storage.
+- Protected remote access through a secure reverse proxy or tunnel.
 
-The final application backend must run on an appropriate server. GitHub Pages is used only for this static public preview and cannot host the database or server-side application.
+GitHub Pages hosts only the static public preview. It cannot host the future server-side application, private database or tenant documents.
 
 ## Local preview
 
-Open `index.html` directly in a browser, or serve the repository with any static web server.
+Open `index.html` in a browser or serve the repository using a static web server.
+
+## Image credits
+
+The property preview uses illustrative photographs available under the Pexels free-to-use license. They are not photographs of any managed property.
+
+- Building exterior: [Gabriele Niek on Pexels](https://www.pexels.com/photo/residential-building-facade-in-abu-dhabi-34235062/)
+- Bedroom: [AJ Ahamad on Pexels](https://www.pexels.com/photo/modern-minimalist-bedroom-interior-in-dubai-32168988/)
+- Kitchen: [AJ Ahamad on Pexels](https://www.pexels.com/photo/modern-kitchen-interior-in-dubai-apartment-29149072/)
 
 ## Security
 
-Never commit real tenant records, Emirates IDs, passports, bank details, credentials, API keys, private documents, database dumps or production environment files.
+Never commit real tenant data, Emirates IDs, passports, bank details, credentials, private documents, database backups or production environment files.
 
-For security reporting, see [SECURITY.md](SECURITY.md).
+See [SECURITY.md](SECURITY.md).
 
 ## License
 
-No open-source license has been granted yet. All rights are reserved by the repository owner unless a license is added.
+No open-source license has been granted. All rights are reserved by the repository owner unless a license is added.
