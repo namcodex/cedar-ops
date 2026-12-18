@@ -1,0 +1,34 @@
+name: Validate public preview
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Check JavaScript syntax
+        run: node --check app.js
+
+      - name: Check required preview files
+        run: |
+          test -s index.html
+          test -s styles.css
+          test -s app.js
+          grep -q 'id="view-dashboard"' index.html
+          grep -q 'data-action="generate-report"' index.html
