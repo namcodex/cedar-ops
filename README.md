@@ -22,6 +22,12 @@ The static preview includes working front-end demonstration actions:
 
 Changes exist only in browser memory and reset when the page is reloaded. No actual payment, WhatsApp message, tenant record or document is created.
 
+## Backend engineering workspace
+
+Open the [Cedar Ops Backend Engineering Workspace](https://namcodex.github.io/cedar-ops/backend-workspace.html) to inspect the FastAPI source scaffold in a dark code-editor-style interface. The hosted workspace is a static source viewer with a command reference; it does not execute code or provide a remote shell. Run the actual backend locally using the instructions in [`backend/README.md`](backend/README.md).
+
+The starter API includes health, property and tenant endpoints with SQLAlchemy persistence. It is an early development scaffold, not a production-ready service.
+
 ## Property model
 
 The planned data model supports:
